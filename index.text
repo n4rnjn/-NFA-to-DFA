@@ -1,0 +1,46 @@
+# NFA to DFA Converter (C++)
+
+This project implements the **Subset Construction Algorithm** to convert a **Non-Deterministic Finite Automaton (NFA)** into an equivalent **Deterministic Finite Automaton (DFA)**.
+
+This program was developed as part of a **Compiler Design / Theory of Computation** project.
+
+---
+
+# Concept
+
+An **NFA (Non-Deterministic Finite Automaton)** can have:
+
+- Multiple transitions for the same symbol
+- ε (epsilon) transitions
+- Multiple possible next states
+
+A **DFA (Deterministic Finite Automaton)** must have:
+
+- Exactly one transition per symbol
+- No ε transitions
+
+The **Subset Construction Algorithm** converts an NFA into a DFA by treating **sets of NFA states as single DFA states**.
+
+---
+
+# Algorithm Steps
+
+1. Start with the **ε-closure of the start state**.
+2. Treat that set as the **first DFA state**.
+3. For each input symbol:
+   - Compute `move(S, symbol)`
+   - Compute `ε-closure` of that result.
+4. Add new DFA states if not already visited.
+5. Repeat until no new states appear.
+6. Any DFA state containing an NFA final state becomes a **DFA final state**.
+
+---
+
+# Project Structure
+
+```
+
+NFA-to-DFA/
+│
+├── nfa_to_dfa.cpp
+├── README.md
